@@ -90,11 +90,14 @@ The package documentation has more examples worth looking at.
 
 Contributions are welcome! If you have Wolfram Mathematica files with black hole solutions (or other metrics and examples) that you would like to contribute, please send us a message or open an issue in this repository.
 
-## ⚠️ Known issue and fixes
+## Known issue and fixes
 
-In recent versions of Mathematica, the package's `Classify` function clashes with the built-in ``System`Classify``, which can stop the package from loading or working correctly. There are two ways around this:
+Older copies of the package that define a function `Classify` clash with Mathematica's built-in ``System`Classify``. The files in this repository avoid this:
 
-**Option 1: change the context while loading.** Temporarily move the built-in `Classify` out of the way, load the package, then put it back:
+- `EDCRGTCcode.wl` uses `ClassifY`, which does not clash with `System`Classify`.
+- `EDCRGTCcode1.0.1.wl` renames the function to `Classification`. If you use this version, call `Classification` wherever older notes or examples use `Classify`.
+
+If you have an older copy that defines `Classify`, you can still load it with a temporary context change:
 
 ```mathematica
 Context[System`Classify] = "hold`";
@@ -102,14 +105,13 @@ Context[System`Classify] = "hold`";
 Context[hold`Classify] = "System`";
 ```
 
-**Option 2: use the fixed version of the package.** In `EDCRGTCcode1.0.1.wl`, the function `Classify` has been renamed to `Classification`, so there's no clash. If you use this version, call `Classification` wherever older notes or examples use `Classify`.
-
 
 ## Citation
 
 If you use this code, please cite:
 
-```@incollection{Bonanos:2003RGTC,
+```bibtex
+@incollection{Bonanos:2003RGTC,
   author    = {Bonanos, Sotirios},
   title     = {Capabilities of the {Mathematica} package ``{Riemannian Geometry and Tensor Calculus}''},
   booktitle = {Recent Developments in Gravity: Proceedings of the 10th Hellenic Relativity Conference},
